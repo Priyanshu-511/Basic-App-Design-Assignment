@@ -4,7 +4,7 @@ const bcrypt = require("bcrypt");
 const userSchema = new mongoose.Schema({
     username:{
         type:String,
-        require:true,
+        required:true,
         unique:true
     },
     password: {

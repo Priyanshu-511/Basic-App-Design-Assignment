@@ -11,7 +11,7 @@ router.post("/import", async(req, res)=>{
         await importLogs(rawRows);
         res.status(201).json({message: "Logs import successfully!!\n"});
     } catch (error) {
-        res.status(500).json({error: `An error occured while importing logs that is ${err}`});
+        res.status(500).json({error: `An error occured while importing logs that is ${error}`});
     }
 });
 

@@ -9,7 +9,7 @@ function generateToken(user){
     return jwt.sign(
         {
             id: user._id,
-            username: User.username,
+            username: user.username,
         },
         secret_key,
         {
