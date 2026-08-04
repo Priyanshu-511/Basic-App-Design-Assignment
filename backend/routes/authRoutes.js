@@ -30,6 +30,7 @@ router.post("/signup", async (req,res)=>{
         });
 
     } catch (error) {
+        console.error("Signup error:", error);
         res.status(500).json({
             error: `Internal Server Error!!\n`
         });
@@ -43,6 +44,8 @@ router.post("/login", async(req, res)=>{
         if(!user){
             return res.status(404).json({error: `User not existing`});
         }
+
+        const valid = await user.comparePassword(password);
         if(!valid){
             return res.status(404).json({error: `User or password is incorrect`});
 
@@ -58,6 +61,7 @@ router.post("/login", async(req, res)=>{
         })
 
     } catch (error) {
+        console.error("Login error:", error);
         res.status(500).json({
             error:`Internal Server Error!!\n`
         });

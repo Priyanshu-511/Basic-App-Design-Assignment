@@ -1,10 +1,18 @@
 const ClickStream = require("../model/clickStream");
 
 function parseLogTime(str) {
-    const [datePart, timePart] = str.split(", ");
-    const [day, month, year] = datePart.split("/").map(Number);
-    const [h, m, s] = timePart.split(":").map(Number);
-    return new Date(2000 + year, month - 1, day, h, m, s);
+    if (str.includes(", ")) {
+        const [datePart, timePart] = str.split(", ");
+        const [day, month, year] = datePart.split("/").map(Number);
+        const [h, m, s] = timePart.split(":").map(Number);
+        return new Date(2000 + year, month - 1, day, h, m, s);
+    }
+
+    const parsed = new Date(str);
+    if (isNaN(parsed.getTime())) {
+        throw new Error(`Unrecognized log time format: ${str}`);
+    }
+    return parsed;
 }
 
 function disambiguateTimestamps(rows) {

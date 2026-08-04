@@ -47,9 +47,11 @@ const ClickStream = new mongoose.Schema(
             validate: {
                 validator: function (v) {
                     if (!v) return true;
-                    return /^(\d{1,3}\.){3}\d{1,3}$/.test(v);
+                    const ipv4 = /^(\d{1,3}\.){3}\d{1,3}$/;
+                    const ipv6 = /^[a-fA-F0-9:]+$/;
+                    return ipv4.test(v) || ipv6.test(v);
                 },
-                message: (props) => `${props.value} is not a valid IPv4 address`,
+                message: (props) => `${props.value} is not a valid IP address`,
             },
         },
 

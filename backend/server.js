@@ -1,5 +1,6 @@
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const cors = require("cors");
 
 const db = require("./database/db");
 const authRoutes = require("./routes/authRoutes");
@@ -11,9 +12,19 @@ require("dotenv").config();
 const port = process.env.PORT;
 
 const app = express();
+
+app.set("trust proxy", true);
+
+app.use(cors({
+    origin: process.env.CLIENT_ORIGIN || "http://localhost:5713",
+    credentials: true,
+}))
+
 app.use(express.json());
 app.use(cookieParser())
 
+app.use("/api/auth", authRoutes);
+app.use("/api/logs", logRoutes);
 
 app.get('/', (req, res)=>{
     res.send("hello i am server\n");
