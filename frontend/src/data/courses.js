@@ -1,32 +1,54 @@
-// courses.js
-//
-// This data model mirrors the *actual* course and activities found in the
-// uploaded Moodle clickstream export:
-//   Example_of_clickstream_from_Moodle_xlsx_-_logs_ET_610-2024-1_20240805-025.csv
-//
-// From that log, the course "ET 610-2024-1 Learning Analytics and
-// Educational Data Mining" contains exactly these activities (Moodle
-// "Event context" values), each belonging to a Moodle "Component":
-//
-//   Quiz:  Pre Test Quiz
-//   Forum: Announcements
-//   Forum: LA Questions
-//   Chat:  Chat about what you want to learn in this course.
-//   Wiki:  Write a Wiki Article on Learning Analytics
-//   URL:   Google Drive Link
-//   URL:   ET 610 WA group Link
-//
-// Each module below carries a `component` (matches the CSV "Component"
-// column) and a `trackedEvents` map so your clickstream logger can emit
-// the same `Event name` strings Moodle used (e.g. "Course module viewed",
-// "Quiz attempt started"), keeping your synthetic clickstream comparable
-// to the real dataset.
-//
-// Every course also carries a `theme` ({ key, icon }) used purely for
-// visual styling on the dashboard cards — `key` selects a CSS banner
-// variant (see .course-card__banner--<key> in index.css) and `icon` is a
-// single glyph rendered on the card so subjects are visually distinct at
-// a glance, not just color-rotated by array index.
+/*
+===============================================================================
+                           COURSE DATA HIERARCHY
+===============================================================================
+
+                           courses[]
+                               │
+        ┌──────────────────────┴──────────────────────┐
+        │                                             │
+     Course A                                     Course B
+        │                                             │
+        ├── id, title, description                    ...
+        ├── component
+        ├── theme
+        ├── trackedEvents (optional)
+        └── modules[]
+               │
+     ┌─────────┼─────────┬─────────┬─────────┐
+     │         │         │         │         │
+    Page     Quiz      Video     Forum     Chat ...
+     │         │
+     │         ├── questions[]
+     │         ├── trackedEvents
+     │         └── eventContext
+     │
+     ├── content / src / href
+     ├── description
+     ├── component
+     ├── eventContext
+     └── trackedEvents
+
+How to extend:
+1. Add a new course object to `courses`.
+2. Add any number of modules inside `modules`.
+3. Each module should define:
+   - unique `id`
+   - `type`
+   - `component`
+   - `eventContext`
+   - its own content (text, video, quiz, link, etc.)
+4. If the module generates user interactions, define its
+   `trackedEvents` so clickstream logs can be recorded consistently.
+
+Helper functions:
+- getCourse(courseId)   → returns a course
+- getModule(courseId, moduleId) → returns a module from a course
+
+This file acts as the single source of truth for all course content,
+navigation, and interaction metadata used throughout the application.
+===============================================================================
+*/
 
 export const courses = [
   {
