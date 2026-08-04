@@ -392,7 +392,7 @@ export const courses = [
         type: "video",
         component: "Video",
         eventContext: "Video: Visualizing the Derivative",
-        src: "/videos/ma105-visualizing-derivative.mp4",
+        src: "https://youtu.be/CfW845LNObM?si=oYOrHRXmnq9uwUr7",
         description:
           "An animated look at tangent lines and how the derivative emerges as the limit of secant line slopes.",
       },
